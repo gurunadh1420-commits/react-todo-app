@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
 import TodoInput from "./components/TodoInput";
-import TodoList from "./components/todolist";
+import TodoList from "./components/TodoList";
 
 function App() {
   const [todos, setTodos] = useState(() => {
-    const saved = localStorage.getItem("todos");
-    return saved ? JSON.parse(saved) : [];
+    const savedTodos = localStorage.getItem("todos");
+    return savedTodos ? JSON.parse(savedTodos) : [];
   });
 
   useEffect(() => {
@@ -17,7 +17,7 @@ function App() {
       ...todos,
       {
         id: Date.now(),
-        text,
+        text: text,
         completed: false,
       },
     ]);
@@ -40,7 +40,9 @@ function App() {
   return (
     <div className="app">
       <h1>Todo App</h1>
+
       <TodoInput addTodo={addTodo} />
+
       <TodoList
         todos={todos}
         deleteTodo={deleteTodo}
